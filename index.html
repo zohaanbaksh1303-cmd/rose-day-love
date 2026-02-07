@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Love Prescription</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  overflow: hidden;
+  color: #7a1c2d;
+}
+
+/* Pages */
+.page { display: none; height: 100vh; padding: 30px; box-sizing: border-box; }
+.page.active { display: block; }
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 25px;
+  padding: 25px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* Buttons */
+button {
+  background: #d6336c;
+  color: white;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-size: 17px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 7s linear forwards;
+  pointer-events: auto;
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Rose Rain */
+.rose {
+  position: absolute;
+  font-size: 32px;
+  animation: fallRose 9s linear forwards;
+}
+@keyframes fallRose {
+  from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body ontouchstart="heartBurst(event)">
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f5d2ff9fa.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pages -->
+<div class="page active">
+  <div class="card">
+    <h1>🌹 Rose Day Love Assessment 🌹</h1>
+    <p><strong>Patient:</strong> Zohaan Baksh</p>
+    <p><strong>Doctor:</strong> Dr. Muqaddas Masoodi</p>
+    <p><strong>Department:</strong> Cardiology (Heart Matters)</p>
+    <button onclick="nextPage()">Start Examination ❤️</button>
+  </div>
+</div>
+
+<div class="page"><div class="card"><h2>1. Presenting Complaint</h2>
+<p>What happens when you see Dr. Muqaddas Masoodi?</p>
+<p>❤️ Sudden smile<br>❤️ Increased heartbeat<br>❤️ Uncontrollable happiness<br>❤️ All of the above</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>2. Onset of Symptoms</h2>
+<p>When did these feelings first appear?</p>
+<p>❤️ Gradual onset<br>❤️ Sudden onset<br>❤️ Since the first conversation<br>❤️ Condition is chronic</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>3. Emotional Vitals Check</h2>
+<p>How does your mood change after talking to the doctor?</p>
+<p>❤️ Calm and peaceful<br>❤️ Motivated and energetic<br>❤️ Happier than before<br>❤️ Symptoms improve dramatically</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>4. Treatment Compliance</h2>
+<p>Would you follow the doctor’s advice even if it includes extra care and affection?</p>
+<p>❤️ Yes, strictly<br>❤️ Yes, without question<br>❤️ Yes, happily<br>❤️ Already doing so</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>5. Side Effects Observed</h2>
+<p>Any side effects after prolonged interaction?</p>
+<p>❤️ Blushing<br>❤️ Missing them<br>❤️ Smiling at random<br>❤️ Daydreaming (severe)</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>6. Long-Term Prognosis</h2>
+<p>How do you see this condition progressing?</p>
+<p>❤️ Short-term happiness<br>❤️ Long-term emotional attachment<br>❤️ Lifetime companionship<br>❤️ Forever under observation 💍</p>
+<button onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="card"><h2>7. Final Prescription 🌹</h2>
+<p><strong>Diagnosis:</strong> Strong affection & permanent attachment</p>
+<p><strong>Treatment:</strong> One rose daily 🌹, honest feelings ❤️, time together 💕</p>
+<p><strong>Prognosis:</strong> Lifetime happiness</p>
+<p><em>— Dr. Muqaddas Masoodi 💕</em></p>
+</div></div>
+
+<script>
+let pages = document.querySelectorAll('.page');
+let current = 0;
+
+function nextPage() {
+  pages[current].classList.remove('active');
+  current++;
+  if (current < pages.length) pages[current].classList.add('active');
+  if (current === pages.length - 1) startRoses();
+}
+
+/* Hearts Generator */
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 500);
+
+/* Tap heart burst */
+function heartBurst(e){
+  for(let i=0;i<6;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='💖';
+    h.style.left=e.touches[0].clientX+'px';
+    h.style.top=e.touches[0].clientY+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+/* Rose rain */
+function startRoses(){
+  setInterval(()=>{
+    const r=document.createElement('div');
+    r.className='rose';
+    r.innerHTML='🌹';
+    r.style.left=Math.random()*100+'vw';
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),9000);
+  },500);
+}
+</script>
+
+</body>
+</html>
